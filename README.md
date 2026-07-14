@@ -2,7 +2,7 @@
 
 Serverless file transfer app.
 
-**Preview:** [file.shuttlelab.org](https://file.shuttlelab.org)
+**🔗 Try it live: [Fast, private file transfer in your browser](https://file.shuttlelab.org)** — send files device-to-device, no account needed.
 
 ## Quick Start
 
