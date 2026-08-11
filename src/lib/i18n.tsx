@@ -44,7 +44,8 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 function getInitialLang(): Language {
-  if (typeof window === "undefined") return "zh";
+  // SSR / crawler / first render default = "en" (overseas English audience).
+  if (typeof window === "undefined") return "en";
   const stored = localStorage.getItem("lang") as Language | null;
   if (stored === "zh" || stored === "en") return stored;
   if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) return "en";
