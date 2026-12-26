@@ -43,26 +43,36 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function getInitialLang(): Language {
-  // SSR / crawler / first render default = "en" (overseas English audience).
-  if (typeof window === "undefined") return "en";
-  const stored = localStorage.getItem("lang") as Language | null;
-  if (stored === "zh" || stored === "en") return stored;
-  if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) return "en";
-  return "zh";
-}
-
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>(getInitialLang);
+  // Default = "en" (SSR / crawler / first client render), matching the overseas
+  // English audience. Stored preference / browser language apply after mount.
+  const [lang, setLangState] = useState<Language>("en");
 
   useEffect(() => {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  }, [lang]);
+    const stored =
+      typeof window !== "undefined"
+        ? (localStorage.getItem("lang") as Language | null)
+        : null;
+    if (stored === "zh" || stored === "en") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLangState(stored);
+      document.documentElement.lang = stored === "zh" ? "zh-CN" : "en";
+      return;
+    }
+    // No saved preference → Chinese browsers get zh, everyone else keeps en.
+    const browser =
+      typeof navigator !== "undefined" ? navigator.language.toLowerCase() : "";
+    if (browser.startsWith("zh")) {
+      setLangState("zh");
+      document.documentElement.lang = "zh-CN";
+    }
+  }, []);
 
   const setLang = (next: Language) => {
     setLangState(next);
     if (typeof window !== "undefined") {
       localStorage.setItem("lang", next);
+      document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
     }
   };
 

@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "文件穿梭机 | File Shuttle",
+    name: "File Shuttle — Fast, Secure, Self-Destructing File Transfer",
     short_name: "File Shuttle",
     description: "Fast, secure, self-destruct file transfer",
     start_url: "/",

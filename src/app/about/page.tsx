@@ -4,7 +4,7 @@ import { AboutFaq } from "@/components/AboutFaq";
 import { aboutFaqData } from "@/lib/faq-data";
 
 export const metadata: Metadata = {
-  title: "About File Shuttle | 关于文件穿梭机",
+  title: "About File Shuttle",
   description:
     "File Shuttle is a free, serverless file transfer service with auto-destruct. Learn how it works, use cases, and answers to frequent questions.",
   alternates: { canonical: "/about" },

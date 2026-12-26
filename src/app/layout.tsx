@@ -26,9 +26,9 @@ const structuredData = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://file.shuttlelab.org"),
-  title: "文件穿梭机 | File Shuttle",
+  title: "File Shuttle — Fast, Secure, Self-Destructing File Transfer",
   description:
-    "极速 · 安全 · 自动销毁 | Fast · Secure · Self-destruct file transfer",
+    "Send large files with a pickup code — no account, no permanent storage. Files self-destruct automatically after 24 hours. Free and browser-based.",
   alternates: {
     canonical: "/",
   },
@@ -36,18 +36,19 @@ export const metadata: Metadata = {
   //   google: "<paste-google-search-console-verification-code-here>",
   // },
   openGraph: {
-    title: "文件穿梭机 | File Shuttle",
+    title: "File Shuttle — Fast, Secure, Self-Destructing File Transfer",
     description:
-      "极速 · 安全 · 自动销毁 | Fast · Secure · Self-destruct file transfer",
+      "Send large files with a pickup code — no account, no permanent storage. Files self-destruct after 24 hours.",
     siteName: "File Shuttle",
     type: "website",
-    locale: "zh_CN",
-    alternateLocale: ["en_US"],
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "文件穿梭机 | File Shuttle",
-    description: "极速 · 安全 · 自动销毁 | Fast · Secure · Self-destruct file transfer",
+    title: "File Shuttle — Fast, Secure, Self-Destructing File Transfer",
+    description:
+      "Send large files with a pickup code — no account, no permanent storage. Files self-destruct after 24 hours.",
   },
   icons: {
     icon: "/icon.svg",
