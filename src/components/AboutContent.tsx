@@ -19,6 +19,7 @@ import {
   Dialog,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/lib/i18n";
 
 const translations = {
   zh: {
@@ -94,7 +95,7 @@ const translations = {
 };
 
 export function AboutContent() {
-  const [lang, setLang] = useState<"zh" | "en">("zh");
+  const { lang, toggle } = useI18n();
   const [shareCopied, setShareCopied] = useState(false);
   const t = translations[lang];
 
@@ -127,7 +128,7 @@ export function AboutContent() {
             <Button
               variant="outline"
               size="default"
-              onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+              onClick={toggle}
             >
               {t.langButton}
             </Button>

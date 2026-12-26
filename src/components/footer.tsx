@@ -40,6 +40,22 @@ export default function Footer() {
               {t.common.about}
             </Link>
             <span className="text-muted-foreground/30">|</span>
+            <Link href="/tools/send-large-files" className="hover:text-foreground transition-colors">
+              {t.common.sendLargeFiles}
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link href="/tools/temporary-file-sharing" className="hover:text-foreground transition-colors">
+              {t.common.temporaryFileSharing}
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              {t.common.privacy}
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              {t.common.terms}
+            </Link>
+            <span className="text-muted-foreground/30">|</span>
             <a
               href="mailto:support@shuttlelab.org"
               className="hover:text-foreground transition-colors"

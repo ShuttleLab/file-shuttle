@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type InitUploadResponse = { code: string; uploadUrl: string };
@@ -56,9 +57,23 @@ const translations: Record<
     shareCopy: "复制：地址 + 取件码",
     shareCopied: "已复制到剪贴板",
     about: "关于",
+    heroTitle: "File Shuttle",
+    seoHeading: "免费、私密的文件传输，无需注册",
+    seoBody:
+      "File Shuttle 让大文件直接在浏览器中传输。选择文件即可开始上传，把 4 位取件码发给对方即可下载；所有文件在 24 小时后自动销毁，无需账号、无需邮箱，也不做永久存储。",
+    seoGuidesHeading: "使用指南",
+    seoGuideSend: "如何免费发送大文件",
+    seoGuideTemp: "临时文件分享的适用场景",
   },
   en: {
     title: "ShuttleLab",
+    heroTitle: "File Shuttle",
+    seoHeading: "Free, private file transfer — no sign-up required",
+    seoBody:
+      "File Shuttle sends large files directly from your browser. Pick a file and the upload starts automatically, then share the 4-character pickup code with the recipient. Every file is deleted automatically after 24 hours — no account, no email address, and no permanent storage.",
+    seoGuidesHeading: "Guides",
+    seoGuideSend: "How to send large files for free",
+    seoGuideTemp: "When to use temporary file sharing",
     tagline: "Fast · Secure · Self-destruct",
     send: "Send",
     receive: "Receive",
@@ -92,7 +107,7 @@ const translations: Record<
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState<"upload" | "download">("upload");
-  const [lang, setLang] = useState<"zh" | "en">("zh");
+  const { lang, toggle } = useI18n();
   const t = (key: string) => translations[lang][key] || key;
 
   return (
@@ -128,7 +143,7 @@ export default function Page() {
             <Button
               variant="outline"
               size="default"
-              onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+              onClick={toggle}
             >
               {t("langButton")}
             </Button>
@@ -139,7 +154,7 @@ export default function Page() {
       <main className="flex-1 flex flex-col items-center justify-center p-6">
         <div className="text-center mb-12">
           <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-3 tracking-tight">
-            {t("title")}
+            {t("heroTitle")}
           </h1>
           <p className="text-xl text-muted-foreground font-medium">
             {t("tagline")}
@@ -186,6 +201,39 @@ export default function Page() {
         <p className="text-base text-muted-foreground mt-10 font-medium uppercase tracking-wider">
           {t("autoDeleteNotice")}
         </p>
+
+        <section
+          aria-labelledby="seo-heading"
+          className="w-full max-w-2xl mt-16 text-left space-y-4"
+        >
+          <h2 id="seo-heading" className="text-2xl font-bold text-foreground">
+            {t("seoHeading")}
+          </h2>
+          <p className="text-base text-muted-foreground leading-relaxed">
+            {t("seoBody")}
+          </p>
+          <h3 className="text-lg font-semibold text-foreground pt-2">
+            {t("seoGuidesHeading")}
+          </h3>
+          <ul className="list-disc pl-5 space-y-1 text-base">
+            <li>
+              <Link
+                href="/tools/send-large-files"
+                className="text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("seoGuideSend")}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/tools/temporary-file-sharing"
+                className="text-primary underline underline-offset-4 hover:opacity-80"
+              >
+                {t("seoGuideTemp")}
+              </Link>
+            </li>
+          </ul>
+        </section>
       </main>
     </div>
   );
