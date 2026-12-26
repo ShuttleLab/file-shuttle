@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     description:
       "Upload large files, get a pickup code, share it. Files auto-delete after 24 hours. No account required.",
     type: "article",
+    siteName: "File Shuttle",
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Send Large Files for Free — No Sign-up, Auto-Destruct",
+    description:
+      "Upload large files, get a pickup code, share it. Files auto-delete after 24 hours. No account required.",
   },
 };
 

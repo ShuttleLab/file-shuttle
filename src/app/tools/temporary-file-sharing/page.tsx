@@ -11,6 +11,15 @@ export const metadata: Metadata = {
     description:
       "Ephemeral file transfer with auto-destruct. No account, no permanent storage. Upload, get a code, share.",
     type: "article",
+    siteName: "File Shuttle",
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Temporary File Sharing — Files Vanish After 24 Hours",
+    description:
+      "Ephemeral file transfer with auto-destruct. No account, no permanent storage. Upload, get a code, share.",
   },
 };
 
